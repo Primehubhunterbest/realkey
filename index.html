@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NicePrime Key</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a12 100%);
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    /* Tiêu đề 7 màu lấp lánh */
+    .title {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        #ff0000, #ff7f00, #ffff00, #00ff00, #0099ff, #4b0082, #9400d3,
+        #ff0000
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite, glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 4px rgba(255,255,255,0.4)); }
+      to   { filter: drop-shadow(0 0 18px rgba(255,255,255,0.9)); }
+    }
+
+    /* Các hạt lấp lánh nền */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle 2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50%      { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* Nút Get Key */
+    .btn {
+      margin-top: 40px;
+      padding: 16px 48px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0099ff, #9400d3);
+      background-size: 300% 300%;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      animation: btnFlow 4s ease infinite;
+      transition: transform 0.2s;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+
+    .btn:hover { transform: scale(1.08); }
+
+    @keyframes btnFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Khung hiện link */
+    .result {
+      margin-top: 30px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: fadeIn 0.6s ease;
+    }
+
+    .result.show { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .link-btn {
+      padding: 14px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0a0a12;
+      background: linear-gradient(90deg, #00f5ff, #00ff88);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 15px rgba(0,255,200,0.5);
+    }
+
+    .link-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(0,255,200,0.9);
+    }
+
+    .hint {
+      font-size: 0.95rem;
+      color: #bbb;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hạt lấp lánh nền -->
+  <div id="sparkles"></div>
+
+  <h1 class="title">NicePrime Key</h1>
+
+  <button class="btn" id="getKeyBtn">Get Key</button>
+
+  <div class="result" id="result">
+    <a class="link-btn" href="https://layma.net/FVk7QFSu0" target="_blank" rel="noopener noreferrer">
+      Layma.net
+    </a>
+    <p class="hint">Bấm vào Layma.net để lưu mã. Vậy là xong!</p>
+  </div>
+
+  <script>
+    // Tạo hiệu ứng lấp lánh ngẫu nhiên
+    const sparklesContainer = document.getElementById("sparkles");
+    for (let i = 0; i < 40; i++) {
+      const s = document.createElement("div");
+      s.className = "sparkle";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.top = Math.random() * 100 + "vh";
+      s.style.animationDelay = Math.random() * 2 + "s";
+      s.style.animationDuration = (1.5 + Math.random() * 2) + "s";
+      sparklesContainer.appendChild(s);
+    }
+
+    // Hiện link khi bấm Get Key
+    document.getElementById("getKeyBtn").addEventListener("click", function () {
+      document.getElementById("result").classList.add("show");
+      this.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
